@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #faf6f0;
+      color: #3e2723;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    .menu-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .drink-card {
+      flex: 1 1 min(100%, 220px);
+      background-color: #ffffff;
+      border: 1px solid #d7ccc8;
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drink-card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .drink-card p {
+      font-family: Arial, sans-serif;
+      color: #5d4037;
+      line-height: 1.5;
+    }
+
+    .price {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #6d4c41;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="menu-container">
+    <h1>Cornerstone Cafe Drinks</h1>
+
+    <div class="menu-grid">
+      <article class="drink-card">
+        <div>
+          <h2>Caramel Macchiato</h2>
+          <p>Freshly steamed milk marked with rich espresso and drizzled with house-made vanilla caramel.</p>
+        </div>
+        <div class="price">$4.75</div>
+      </article>
+
+      <article class="drink-card">
+        <div>
+          <h2>Iced Matcha Latte</h2>
+          <p>Ceremonial-grade Kyoto matcha whisked smooth and served over ice with chilled oat milk.</p>
+        </div>
+        <div class="price">$5.25</div>
+      </article>
+
+      <article class="drink-card">
+        <div>
+          <h2>Cold Brew Tonic</h2>
+          <p>Slow-steeped single-origin cold brew layered over crisp botanical tonic water and orange peel.</p>
+        </div>
+        <div class="price">$4.50</div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      margin: 0;
+      padding: 2.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      padding: 2.5rem 2.25rem;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid #2563eb;
+      box-shadow:
+        0 20px 25px -5px rgba(15, 23, 42, 0.08),
+        0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      background-color: #eff6ff;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.925rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.45rem;
+    }
+
+    .required-mark {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .optional-tag {
+      font-weight: 400;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.975rem;
+      font-family: inherit;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+
+    /* Clear, accessible keyboard focus ring */
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23475569' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 105px;
+      line-height: 1.5;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #1e40af;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="form-wrapper">
+    <div class="form-header">
+      <span class="badge">Student Organization</span>
+      <h1>Tech &amp; Design Club Registration</h1>
+      <p class="subtitle">Fill out the details below to apply for membership this semester.</p>
+    </div>
+
+    <form action="" method="get">
+      <div class="form-group">
+        <label for="student-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+        <input
+          id="student-name"
+          type="text"
+          placeholder="e.g., Kingsley Santos"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="student-email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+        <input
+          id="student-email"
+          type="email"
+          placeholder="e.g., kingsley@university.edu"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="student-course">Course <span class="required-mark" aria-hidden="true">*</span></label>
+        <select id="student-course" required>
+          <option value="">Select your degree program...</option>
+          <option value="cs">BS Computer Science</option>
+          <option value="it">BS Information Technology</option>
+          <option value="design">BS Multimedia &amp; Design</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="join-reason">Why do you want to join? <span class="optional-tag">(Optional)</span></label>
+        <textarea
+          id="join-reason"
+          rows="4"
+          placeholder="Tell us about your interests in coding, UI/UX design, or upcoming projects..."
+        ></textarea>
+      </div>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+  </main>
+</body>
+</html>

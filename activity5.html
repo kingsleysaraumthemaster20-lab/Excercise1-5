@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Web Builders Club</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      line-height: 1.65;
+    }
+
+    /* High-visibility keyboard focus ring across all interactive elements */
+    a:focus-visible,
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+
+    /* Sticky Glassmorphic Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+      display: inline-block;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav a {
+      display: inline-block;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #0284c7;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 3.5rem 2.75rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      color: #ffffff;
+      font-size: 2.35rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0 0 1.75rem;
+      max-width: 60ch;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      background-color: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-link:hover {
+      background-color: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Activity Cards */
+    .activities-grid {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .activity-card {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-4px);
+      border-color: #bae6fd;
+      box-shadow: 0 12px 20px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0369a1;
+      background-color: #e0f2fe;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .activity-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+
+    .activity-card p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* Join Section */
+    .join-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #0284c7;
+      border-radius: 16px;
+      padding: 2.25rem;
+      max-width: 540px;
+      box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.4rem;
+    }
+
+    .req {
+      color: #dc2626;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:hover {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+
+    input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
+    }
+
+    .helper-text {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      background-color: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background-color: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 0.25rem;
+      }
+
+      nav a {
+        width: 100%;
+        padding: 0.5rem 0.6rem;
+      }
+
+      .hero {
+        padding: 2.25rem 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .activities-grid {
+        flex-direction: column;
+      }
+
+      .join-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Web Builders Club
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#join">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <span class="hero-badge">Open to All Majors &bull; Beginner Friendly</span>
+      <h1>Campus Web Builders Club</h1>
+      <p>
+        We are a student-led community dedicated to learning modern HTML, CSS,
+        and accessible web design through hands-on collaboration and real projects.
+      </p>
+      <a class="cta-link" href="#join">Join Us &rarr;</a>
+    </section>
+
+    <section id="activities">
+      <div class="section-header">
+        <span class="section-eyebrow">What We Do</span>
+        <h2>Club Activities</h2>
+        <p class="section-desc">Explore weekly sessions designed to take you from first tag to deployed portfolio.</p>
+      </div>
+
+      <div class="activities-grid">
+        <article class="activity-card">
+          <span class="card-tag">Every Wednesday</span>
+          <h3>Weekly Code Labs</h3>
+          <p>Build practical mini-projects every Wednesday with peer mentorship and live code walkthroughs.</p>
+        </article>
+
+        <article class="activity-card">
+          <span class="card-tag">Bi-Weekly</span>
+          <h3>Portfolio Reviews</h3>
+          <p>Get constructive feedback on your personal website, responsive layouts, and GitHub projects.</p>
+        </article>
+
+        <article class="activity-card">
+          <span class="card-tag">Once a Semester</span>
+          <h3>Campus Hackathons</h3>
+          <p>Team up over a weekend to solve real student problems with accessible, fast web apps.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="section-header">
+        <span class="section-eyebrow">Get Involved</span>
+        <h2>Become a Member</h2>
+        <p class="section-desc">Sign up below to receive meeting reminders and starter project resources.</p>
+      </div>
+
+      <div class="join-card">
+        <form action="" method="get">
+          <div class="form-group">
+            <label for="member-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="member-name"
+              type="text"
+              placeholder="e.g., Kingsley Santos"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="member-email">Campus Email <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="member-email"
+              type="email"
+              placeholder="e.g., kingsley@university.edu"
+              required
+            />
+            <span class="helper-text">We'll only use your email for club meeting updates.</span>
+          </div>
+
+          <button type="submit">Join Club</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Campus Web Builders Club. Built with semantic HTML &amp; CSS.</p>
+  </footer>
+</body>
+</html>
